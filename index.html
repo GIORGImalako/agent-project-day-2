@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>გიორგი მალაყმაძე — პორტფოლიო</title>
+  <meta name="description" content="გიორგი მალაყმაძე — პროგრამისტი, რომელიც AI-ს ინსტრუმენტად იყენებს.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Noto+Serif+Georgian:wght@600;700&display=swap">
+
+  <script>
+    /* შენახული თემა ვრთავთ რენდერამდე, რომ გვერდი არ აციმციმდეს */
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <style>
+    /* ---------- ფერები ---------- */
+    :root {
+      --paper: #ffffff;
+      --surface: #f1f6fd;
+      --card: #ffffff;
+      --ink: #0e2135;
+      --muted: #4d6b8c;
+      --line: #d6e3f5;
+      --blue: #1a56b0;
+      --blue-deep: #0e3374;
+      --blue-soft: #e5eefb;
+      --header-bg: rgba(255, 255, 255, 0.82);
+      --on-blue: #ffffff;
+      color-scheme: light;
+
+      --font-head: "Noto Serif Georgian", Georgia, "Times New Roman", serif;
+      --font-body: "Noto Sans Georgian", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #0b1726;
+        --surface: #102134;
+        --card: #132840;
+        --ink: #eaf2fd;
+        --muted: #a3bcd8;
+        --line: #22405f;
+        --blue: #71a8f5;
+        --blue-deep: #b7d3fb;
+        --blue-soft: #17304c;
+        --header-bg: rgba(11, 23, 38, 0.82);
+        --on-blue: #0b1726;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --paper: #0b1726;
+      --surface: #102134;
+      --card: #132840;
+      --ink: #eaf2fd;
+      --muted: #a3bcd8;
+      --line: #22405f;
+      --blue: #71a8f5;
+      --blue-deep: #b7d3fb;
+      --blue-soft: #17304c;
+      --header-bg: rgba(11, 23, 38, 0.82);
+      --on-blue: #0b1726;
+      color-scheme: dark;
+    }
+
+    /* ---------- საფუძველი ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      line-height: 1.25;
+      margin: 0;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(1.9rem, 7vw, 3.1rem); font-weight: 700; }
+    h2 { font-size: clamp(1.35rem, 4.6vw, 2rem); font-weight: 700; }
+    h3 { font-size: 1.15rem; font-weight: 600; }
+
+    p { margin: 0; }
+
+    a { color: var(--blue); }
+    a:hover { color: var(--blue-deep); }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .prose { max-width: 62ch; }
+
+    /* ---------- skip-ბმული ---------- */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -100px;
+      z-index: 100;
+      background: var(--blue);
+      color: var(--on-blue);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; color: var(--on-blue); }
+
+    /* ---------- ჰედერი ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 0;
+      min-height: 60px;
+    }
+
+    .brand {
+      flex: 1 1 auto;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 14px 0;
+    }
+    .brand:hover { color: var(--ink); }
+    .brand span { color: var(--blue); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .icon-btn { width: 40px; padding: 0; }
+    .menu-btn { padding: 0 12px; }
+    .icon-btn:hover,
+    .menu-btn:hover { border-color: var(--blue); }
+
+    .icon-btn svg,
+    .menu-btn svg { width: 18px; height: 18px; flex: none; }
+
+    /* თემის ხატულა: მზე ჩანს მუქ თემაში, მთვარე — ღიაში */
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-sun { display: block; }
+      :root:not([data-theme="light"]) .icon-moon { display: none; }
+    }
+
+    .menu-btn svg { transition: transform .3s cubic-bezier(.22,.68,.36,1); }
+    .menu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    /* ---------- ნავიგაცია (მობილური: ჩასაკეცი) ---------- */
+    .site-nav {
+      flex-basis: 100%;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        grid-template-rows .3s cubic-bezier(.22,.68,.36,1),
+        opacity .22s ease,
+        visibility 0s linear .3s;
+    }
+    .site-nav.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        grid-template-rows .3s cubic-bezier(.22,.68,.36,1),
+        opacity .22s ease,
+        visibility 0s linear 0s;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .site-nav.open ul { padding-bottom: 12px; }
+
+    .site-nav a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity .25s ease, transform .3s cubic-bezier(.22,.68,.36,1), background-color .2s ease, color .2s ease;
+    }
+    .site-nav.open a { opacity: 1; transform: none; }
+    .site-nav.open li:nth-child(1) a { transition-delay: .05s; }
+    .site-nav.open li:nth-child(2) a { transition-delay: .09s; }
+    .site-nav.open li:nth-child(3) a { transition-delay: .13s; }
+    .site-nav.open li:nth-child(4) a { transition-delay: .17s; }
+    .site-nav.open li:nth-child(5) a { transition-delay: .21s; }
+
+    .site-nav a:hover { color: var(--blue-deep); background: var(--surface); }
+    .site-nav a[aria-current="true"] {
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+    }
+
+    /* ---------- სექციები ---------- */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    main > section:last-of-type { border-bottom: 0; }
+
+    .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ---------- მთავარი ---------- */
+    .hero {
+      background: radial-gradient(900px 340px at 18% -10%, var(--blue-soft), transparent 70%);
+      padding-top: 44px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-photo {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface);
+      border: 4px solid var(--card);
+      box-shadow: 0 0 0 1px var(--line), 0 10px 28px -12px rgba(14, 51, 116, 0.35);
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 3.4vw, 1.2rem);
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 11px;
+      border: 1px solid var(--blue);
+      font: inherit;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .btn-primary { background: var(--blue); color: var(--on-blue); }
+    .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--on-blue); }
+    .btn-ghost { background: transparent; color: var(--blue); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue-deep); background: var(--blue-soft); }
+
+    /* ---------- ნამუშევრები ---------- */
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-dashed {
+      background: transparent;
+      border: 1px dashed var(--blue);
+      color: var(--blue);
+    }
+
+    .tags {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tags li {
+      padding: 5px 12px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .subhead { padding-top: 14px; }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .project-shot {
+      display: block;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .project-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: opacity .2s ease;
+    }
+    .project-shot:hover img { opacity: .92; }
+
+    .project-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .project-body p { color: var(--muted); }
+
+    .project-link-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding-top: 4px;
+    }
+    .project-url {
+      font-size: 0.88rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- კონტაქტები ---------- */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .email-link {
+      font-size: clamp(1.02rem, 4.2vw, 1.3rem);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .copy-status {
+      min-height: 1.65em;
+      font-size: 0.92rem;
+      color: var(--blue-deep);
+    }
+
+    /* ---------- ფუთერი ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .site-footer .container {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ---------- breakpoint-ები ---------- */
+    @media (min-width: 560px) {
+      .skills { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 720px) {
+      .menu-btn { display: none; }
+
+      .brand { order: 1; }
+      .site-nav { order: 2; }
+      .header-actions { order: 3; }
+
+      .site-nav,
+      .site-nav.open {
+        flex-basis: auto;
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+      }
+      .site-nav ul,
+      .site-nav.open ul {
+        flex-direction: row;
+        gap: 4px;
+        padding: 0;
+        overflow: visible;
+      }
+      .site-nav a,
+      .site-nav.open a {
+        opacity: 1;
+        transform: none;
+        padding: 7px 11px;
+        font-size: 0.94rem;
+        transition: background-color .2s ease, color .2s ease;
+        transition-delay: 0s;
+      }
+
+      .hero { padding-top: 64px; }
+      .hero-grid {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+      .hero-photo { width: 220px; height: 220px; flex: none; }
+
+      .project-card { grid-template-columns: 1.1fr 1fr; }
+      .project-shot { border-bottom: 0; border-right: 1px solid var(--line); }
+      .project-shot img { height: 100%; }
+      .project-body { padding: 22px; justify-content: center; }
+    }
+
+    /* ---------- მოძრაობის შემცირება ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content" id="skip-link">გადადი შიგთავსზე</a>
+
+  <header class="site-header">
+    <div class="container top-row">
+      <a class="brand" href="#mtavari" id="brand-link">გიორგი <span>მალაყმაძე</span></a>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="მუქ თემაზე გადართვა">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+
+        <button class="menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span id="menu-label">მენიუ</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="მთავარი ნავიგაცია">
+        <ul>
+          <li><a href="#mtavari" id="nav-mtavari" aria-current="true">მთავარი</a></li>
+          <li><a href="#chem-shesakheb" id="nav-chem-shesakheb">ჩემ შესახებ</a></li>
+          <li><a href="#namushevrebi" id="nav-namushevrebi">ნამუშევრები</a></li>
+          <li><a href="#mizani" id="nav-mizani">მიზანი</a></li>
+          <li><a href="#kontaktebi" id="nav-kontaktebi">კონტაქტები</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- 1. მთავარი -->
+    <section class="hero" id="mtavari" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <img class="hero-photo" src="photo.jpg" alt="გიორგი მალაყმაძე" width="480" height="480">
+        <div class="hero-text">
+          <p class="eyebrow">მთავარი</p>
+          <h1 id="hero-title">გიორგი მალაყმაძე</h1>
+          <p class="lead">პროგრამისტი, რომელიც AI-ს ინსტრუმენტად იყენებს.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#kontaktebi" id="hero-contact">დამიკავშირდი</a>
+            <a class="btn btn-ghost" href="#namushevrebi" id="hero-works">ნამუშევრები</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ჩემ შესახებ -->
+    <section id="chem-shesakheb" aria-labelledby="about-title">
+      <div class="container section-inner">
+        <div class="section-head">
+          <p class="eyebrow">ჩემ შესახებ</p>
+          <h2 id="about-title">ვინ ვარ</h2>
+        </div>
+        <div class="prose section-inner">
+          <p>გიორგი მალაყმაძე ვარ — პროგრამისტი, რომელიც AI-ს ინსტრუმენტად იყენებს.</p>
+          <p>[ამ აბზაცში ჩაწერე დანარჩენი: სად ცხოვრობ, რამდენი ხანია პროგრამირებ, რით გირჩევნია მუშაობა]</p>
+          <p class="note">[გამოცდილება, განათლება და სამუშაო ადგილი — ჯერ არ არის მითითებული]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ნამუშევრები -->
+    <section id="namushevrebi" aria-labelledby="works-title">
+      <div class="container section-inner">
+        <div class="section-head">
+          <p class="eyebrow">ნამუშევრები</p>
+          <h2 id="works-title">ენები და ტექნოლოგიები</h2>
+        </div>
+
+        <div class="skills">
+          <article class="skill-card" aria-labelledby="skill-own">
+            <div class="card-head">
+              <h3 id="skill-own">ვფლობ</h3>
+              <span class="pill">3 ენა</span>
+            </div>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" aria-labelledby="skill-learn">
+            <div class="card-head">
+              <h3 id="skill-learn">ვსწავლობ</h3>
+              <span class="pill pill-dashed">მიმდინარე</span>
+            </div>
+            <ul class="tags">
+              <li>React</li>
+              <li>SCSS</li>
+              <li>TypeScript</li>
+              <li>Python</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subhead" id="projects-title">პროექტები</h3>
+
+        <article class="project-card" aria-labelledby="project-hotel">
+          <a class="project-shot" id="project-hotel-image" href="https://giorgimalako.github.io/hotel-web/" target="_blank" rel="noopener" aria-label="HOTEL + — საიტის გახსნა ახალ ფანჯარაში">
+            <img src="hotel-web.jpg" width="640" height="400" loading="lazy"
+                 alt="HOTEL + საიტის მთავარი ეკრანი: სასტუმროს ფასადი ბინდში, სათაური „Where Quiet Power Becomes Art.“ და ჯავშნის ფორმა">
+          </a>
+          <div class="project-body">
+            <h3 id="project-hotel">HOTEL +</h3>
+            <p>სასტუმროს ვებსაიტი: ჯავშნის ფორმა თარიღებითა და სტუმრების რაოდენობით, ნომრებისა და სერვისების სექციები, სამი ენა (English, ქართული, Русский), ვალუტის გადამრთელი (USD, EUR, GEL) და ღია/მუქი თემა.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-link-row">
+              <a class="btn btn-primary" id="project-hotel-link" href="https://giorgimalako.github.io/hotel-web/" target="_blank" rel="noopener">საიტის ნახვა</a>
+              <span class="project-url">giorgimalako.github.io/hotel-web</span>
+            </div>
+          </div>
+        </article>
+
+        <p class="note">[დანარჩენი პროექტები — აქ ჩასვი თითოეულის სახელი, აღწერა, ეკრანის სურათი და ბმული]</p>
+      </div>
+    </section>
+
+    <!-- 4. მიზანი -->
+    <section id="mizani" aria-labelledby="goal-title">
+      <div class="container section-inner">
+        <div class="section-head">
+          <p class="eyebrow">მიზანი</p>
+          <h2 id="goal-title">რისკენ მივდივარ</h2>
+        </div>
+        <p class="prose">[მიზანი ჯერ არ არის მითითებული — ჩაწერე, რისი მიღწევა გინდა პროგრამირებაში: რა როლი, რა ტიპის პროექტები, რა ვადაში]</p>
+      </div>
+    </section>
+
+    <!-- 5. კონტაქტები -->
+    <section id="kontaktebi" aria-labelledby="contact-title">
+      <div class="container section-inner">
+        <div class="section-head">
+          <p class="eyebrow">კონტაქტები</p>
+          <h2 id="contact-title">დამიკავშირდი</h2>
+        </div>
+
+        <div class="contact-box prose">
+          <div>
+            <p class="contact-label">ელფოსტა</p>
+            <a class="email-link" id="email-link" href="mailto:malakmadzegio5@gmail.com">malakmadzegio5@gmail.com</a>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" type="button" id="copy-email" data-email="malakmadzegio5@gmail.com">მისამართის კოპირება</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="note prose">[ტელეფონი, GitHub და LinkedIn — ჯერ არ არის მითითებული]</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>გიორგი მალაყმაძე · <span id="year"></span></p>
+      <p>შექმნილია HTML, CSS და JavaScript-ით</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+
+      /* ---------- წელი ფუთერში ---------- */
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      /* ---------- თემის გადამრთველი ---------- */
+      var themeBtn = document.getElementById('theme-toggle');
+      var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentTheme() {
+        var set = root.getAttribute('data-theme');
+        if (set === 'light' || set === 'dark') return set;
+        return darkQuery && darkQuery.matches ? 'dark' : 'light';
+      }
+
+      function updateThemeLabel() {
+        var isDark = currentTheme() === 'dark';
+        themeBtn.setAttribute('aria-label', isDark ? 'ღია თემაზე გადართვა' : 'მუქ თემაზე გადართვა');
+        themeBtn.setAttribute('title', isDark ? 'ღია თემა' : 'მუქი თემა');
+      }
+
+      if (themeBtn) {
+        updateThemeLabel();
+        themeBtn.addEventListener('click', function () {
+          var next = currentTheme() === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          updateThemeLabel();
+        });
+        if (darkQuery) {
+          var onSchemeChange = function () { updateThemeLabel(); };
+          if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSchemeChange);
+          else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+        }
+      }
+
+      /* ---------- მობილური მენიუ ---------- */
+      var menuBtn = document.getElementById('menu-toggle');
+      var menuLabel = document.getElementById('menu-label');
+      var nav = document.getElementById('site-nav');
+      var mobileQuery = window.matchMedia ? window.matchMedia('(max-width:719px)') : null;
+
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuLabel.textContent = open ? 'დახურვა' : 'მენიუ';
+      }
+
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          setMenu(!nav.classList.contains('open'));
+        });
+
+        nav.addEventListener('click', function (e) {
+          var link = e.target.closest ? e.target.closest('a') : null;
+          if (link && mobileQuery && mobileQuery.matches) setMenu(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && nav.classList.contains('open')) {
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
+      }
+
+      /* ---------- აქტიური ბმული ---------- */
+      var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+      var sections = links
+        .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      }
+
+      /* ---------- ელფოსტის კოპირება ---------- */
+      var copyBtn = document.getElementById('copy-email');
+      var copyStatus = document.getElementById('copy-status');
+
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', async function () {
+          var email = copyBtn.getAttribute('data-email');
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+            await navigator.clipboard.writeText(email);
+            copyStatus.textContent = 'მისამართი დაკოპირდა.';
+          } catch (err) {
+            copyStatus.textContent = 'კოპირება ვერ მოხერხდა — მისამართი ზემოთ წერია.';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
